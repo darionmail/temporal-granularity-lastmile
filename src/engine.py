@@ -1,8 +1,6 @@
 import numpy as np, scipy.sparse as sp
 from scipy.optimize import linprog
-from scipy.spatial import ConvexHull
 LOG=[]
-S3=np.sqrt(3)
 def kpp(X,w,K,rng):
     p=w/w.sum(); C=[X[rng.choice(len(X),p=p)]]
     for _ in range(K-1):
@@ -38,36 +36,3 @@ def cap_kmeans(X,w,K,C0=None,rng=None,iters=6,eps=0.05):
         if np.abs(Cn-C).max()<1: C=Cn; break
         C=Cn
     return assign_lp(X,w,C,eps),C
-def tour_bhh(P):
-    n=len(P)
-    if n<3: return 0.0 if n<2 else 2*np.hypot(*(P[0]-P[1]))
-    try: A=ConvexHull(P).volume
-    except Exception: A=0.0
-    return 0.7124*np.sqrt(n*A)
-
-def assign_greedy(X,w,C,eps=0.05):
-    n,K=len(X),len(C); cap=w.sum()/K*(1+eps); D=np.sqrt(((X[:,None]-C[None])**2).sum(2))
-    order=np.dstack(np.unravel_index(np.argsort(D,axis=None),D.shape))[0]
-    lab=np.full(n,-1); L=np.zeros(K)
-    for b,k in order:
-        if lab[b]>=0: continue
-        if L[k]+w[b]<=cap: lab[b]=k; L[k]+=w[b]
-    for b in np.where(lab<0)[0]:
-        k=np.argmin(L); lab[b]=k; L[k]+=w[b]
-    return lab
-def assign_wvor(X,w,C,eps=0.05,iters=200):
-    K=len(C); D=np.sqrt(((X[:,None]-C[None])**2).sum(2)); a=np.zeros(K); tgt=w.sum()/K
-    for i in range(iters):
-        lab=np.argmin(D-a[None],1); L=np.bincount(lab,weights=w,minlength=K)
-        if np.all(np.abs(L-tgt)<=eps*tgt): break
-        a-=  (L-tgt)/tgt*50*(0.99**i)
-    return lab
-def cap_generic(X,w,K,C0=None,rng=None,iters=6,eps=0.05,engine='mcf'):
-    f={'mcf':assign_lp,'greedy':assign_greedy,'wvor':assign_wvor}[engine]
-    C=kpp(X,w,K,rng) if C0 is None else C0.copy()
-    for _ in range(iters):
-        lab=f(X,w,C,eps)
-        Cn=np.array([np.average(X[lab==k],axis=0,weights=w[lab==k]) if (lab==k).any() else C[k] for k in range(K)])
-        if np.abs(Cn-C).max()<1: C=Cn; break
-        C=Cn
-    return f(X,w,C,eps),C
