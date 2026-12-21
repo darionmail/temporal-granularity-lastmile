@@ -54,7 +54,7 @@ Run the scripts from `src/`.
 | 5b | `cluster_stats.py rq3f_` | `cluster_robust.csv` (calendar-week block bootstrap, weekly and monthly Wilcoxon) | 5.3, Table A1 |
 | 6 | `validate_bhh.py` | `bhh_validation.csv`, `bhh_validation_all.csv` | 4.4 |
 | 7 | `pitfall_otr.py` | `pitfall_otr.csv` | 5.5 |
-| 8 | `../figures/fig1_study_area.py`, `fig2_tradeoff.py`, `fig3_plan_age.py`, `fig4_matched_mechanisms.py <supplementary_dir>`, `fig5_identity.py` | Figures 1–5 | Figures 1–5 |
+| 8 | `../figures/fig1_study_area.py`, `fig2_tradeoff.py`, `fig3_plan_age.py`, `fig4_matched_mechanisms.py <daylevel_results.csv>`, `fig5_identity.py` | Figures 1–5 | Figures 1–5 |
 
 Figure 2 reads `R4road.csv` so that its travel axis is the road-travel index reported in the manuscript, rather than the straight-line robustness metric.
 
