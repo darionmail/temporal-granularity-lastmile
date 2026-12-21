@@ -21,4 +21,4 @@ qx=((z.x-x0)/1000).quantile([.002,.998]).values; qy=((z.y-y0)/1000).quantile([.0
 from matplotlib.lines import Line2D
 fig.legend([Line2D([],[],color='#52514e',lw=1.6),Line2D([],[],color='#52514e',lw=1.2,ls=(0,(3,2)))],['7 Oct 2025','8 Oct 2025'],loc='lower center',bbox_to_anchor=(0.5,0.045),ncol=2,frameon=False,fontsize=8)
 fig.text(0.5,0.015,'Colours: the same five courier IDs in both panels. Grey: all October deliveries, Depot01.',ha='center',fontsize=7.5,color='#52514e')
-fig.tight_layout(rect=(0,0.12,1,0.98)); out=Path(__file__).resolve().parent/'output'; out.mkdir(exist_ok=True); fig.savefig(out/'Figure_4_identity.png',dpi=300)
+fig.tight_layout(rect=(0,0.12,1,0.98)); out=Path(__file__).resolve().parent/'output'; out.mkdir(exist_ok=True); fig.savefig(out/'Figure_5_identity.png',dpi=300)

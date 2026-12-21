@@ -12,7 +12,7 @@ The public repository uses the pseudonyms `Depot01`–`Depot04`, matching the ma
 - `facility_map_private.csv` — maps the operator's four provider facility codes to `Depot01`–`Depot04`; copy `facility_map_private_template.csv` and fill the codes.
 - `depots_private.csv` — contains the four depot latitude/longitude pairs needed for depot-drive and road-network calculations; copy `depots_private_template.csv` and fill the coordinates.
 
-The raw delivery data and the two October/December samples used for the Section 5.4 identity diagnostic are restricted and are not included. Set `PITFALL_DATA_DIR` to a directory containing `depot01_october_sample.csv` and `depot01_december_sample.csv` when reproducing that diagnostic.
+The raw delivery data and the two October/December samples used for the Section 5.5 identity diagnostic are restricted and are not included. Set `PITFALL_DATA_DIR` to a directory containing `depot01_october_sample.csv` and `depot01_december_sample.csv` when reproducing that diagnostic.
 
 ## Installation
 
@@ -53,18 +53,20 @@ Run the scripts from `src/`.
 | 5 | `summarize_f.py` | `paired_tests_f.csv` (depot-level Wilcoxon, Hodges–Lehmann, rank-biserial) | 5.3 |
 | 5b | `cluster_stats.py rq3f_` | `cluster_robust.csv` (calendar-week block bootstrap, weekly and monthly Wilcoxon) | 5.3, Table A1 |
 | 6 | `validate_bhh.py` | `bhh_validation.csv`, `bhh_validation_all.csv` | 4.4 |
-| 7 | `pitfall_otr.py` | `pitfall_otr.csv` | 5.4 |
-| 8 | `../figures/fig1_study_area.py`, `fig2_tradeoff.py`, `fig3_plan_age.py`, `fig4_identity.py` | Figures 1–4 (written to `figures/output/`) | Figures 1–4 |
+| 7 | `pitfall_otr.py` | `pitfall_otr.csv` | 5.5 |
+| 8 | `../figures/fig1_study_area.py`, `fig2_tradeoff.py`, `fig3_plan_age.py`, `fig4_matched_mechanisms.py <supplementary_dir>`, `fig5_identity.py` | Figures 1–5 | Figures 1–5 |
 
 Figure 2 reads `R4road.csv` so that its travel axis is the road-travel index reported in the manuscript, rather than the straight-line robustness metric.
 
-Core modules are `engine.py` (capacitated k-means with min-cost LP assignment, penalised MILP rebalancing, greedy and weighted-Voronoi engines, BHH tour estimate), `stats.py` (paired tests), and `hexlib.py` / `load.py` (hexagonal service envelopes for the Section 5.4 reproduction).
+The additional revision experiments are documented in [src/README.md](src/README.md).
+
+Core modules are `engine.py` (capacitated k-means with min-cost LP assignment, penalised MILP rebalancing, greedy and weighted-Voronoi engines, BHH tour estimate), `stats.py` (paired tests), and `hexlib.py` / `load.py` (hexagonal service envelopes for the Section 5.5 reproduction).
 
 ## Solver and computational-performance settings
 
 The PEN integer programme is solved with HiGHS through SciPy with a **10 s time limit** and **0.1% relative MIP gap**, as specified in the manuscript.
 
-A separate computational-performance re-run used the same BU ordering, parameters and random seed (42). It reproduced the PEN solver outcomes reported in Table 5c exactly for all three values of λ: **805 optimal and 111 infeasible instances out of 916 test days**, with no run reaching the 10 s limit. The largest observed PEN wall-clock time across the three λ values was 8.6 s.
+A separate computational-performance re-run used the same BU ordering, parameters and random seed (42). It reproduced the PEN solver outcomes reported in Table 8 exactly for all three values of λ: **805 optimal and 111 infeasible instances out of 916 test days**, with no run reaching the 10 s limit. The largest observed PEN wall-clock time across the three λ values was 8.6 s.
 
 Runtime of the main analysis is approximately 8 minutes per depot on one core (HiGHS via SciPy). Actual wall-clock times depend on hardware and system load.
 
